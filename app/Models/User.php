@@ -41,4 +41,8 @@ class User extends Authenticatable implements MustVerifyEmail
     public function properties(){
         return $this->hasMany(Property::class , 'user_id');
     }
+
+    public function propertyRequest(){
+        return $this->hasMany(PropertyRequest::class , 'user_id');
+    }
 }

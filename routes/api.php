@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\Auth\OwnerAuth\OwnerAuthController;
 use App\Http\Controllers\Api\Auth\UserAuth\AuthController;
 use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\ImagePropertyController;
+use App\Http\Controllers\PropertyRequestController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,14 @@ Route::middleware(['auth:sanctum' , 'role:owner'])->group(function(){
 
     Route::apiResource('property',PropertyController::class);
     Route::apiResource('property.images',ImagePropertyController::class);
+
+});
+
+Route::middleware(['auth:sanctum' , 'role:user'])->group(function(){
+    Route::get('list/properties' , [PropertyRequestController::class , 'allProperties']);
+    Route::get('list/requests' , [PropertyRequestController::class , 'allRequests']);
+    Route::post('create/requset' , [PropertyRequestController::class , 'requests']);
+
 
 });
 

@@ -10,7 +10,7 @@ class Property extends Model
     protected $fillable = [
         'user_id',
         'city_id',
-                'title',
+        'title',
         'type',
         'bathrooms',
         'bedrooms',
@@ -50,5 +50,9 @@ class Property extends Model
 
     public function images(){
         return $this->hasMany(PropertyImage::class);
+    }
+
+    public function propertyRequest(){
+        return $this->hasMany(PropertyRequest::class , 'property_id');
     }
 }
